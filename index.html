@@ -1,0 +1,126 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Weather Dashboard | Somnath Jana</title>
+    <link
+      href="https://fonts.googleapis.com/css2?family=Open+Sans:wght@400;600&family=Poppins:wght@600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="style.css" />
+    <script src="app.js" defer></script>
+  </head>
+  <body>
+    <!-- weather icons, reused from app.js -->
+    <svg xmlns="http://www.w3.org/2000/svg" hidden>
+      <symbol id="icon-clear" viewBox="0 0 64 64">
+        <circle cx="32" cy="32" r="12" fill="#f5a623" />
+        <path
+          d="M32 6v8M32 50v8M6 32h8M50 32h8M14 14l5 5M45 45l5 5M50 14l-5 5M19 45l-5 5"
+          stroke="#f5a623"
+          stroke-width="4"
+          stroke-linecap="round"
+        />
+      </symbol>
+      <symbol id="icon-cloudy" viewBox="0 0 64 64">
+        <path
+          d="M18 46a11 11 0 0 1 1-22 15 15 0 0 1 28 4 9 9 0 0 1-1 18z"
+          fill="#c5d3ea"
+        />
+      </symbol>
+      <symbol id="icon-fog" viewBox="0 0 64 64">
+        <path
+          d="M10 22h44M16 32h38M10 42h34"
+          stroke="#c5d3ea"
+          stroke-width="5"
+          stroke-linecap="round"
+        />
+      </symbol>
+      <symbol id="icon-rain" viewBox="0 0 64 64">
+        <path
+          d="M18 38a11 11 0 0 1 1-22 15 15 0 0 1 28 4 9 9 0 0 1-1 18z"
+          fill="#c5d3ea"
+        />
+        <path
+          d="M22 45l-3 9M34 45l-3 9M46 45l-3 9"
+          stroke="#7cc4ff"
+          stroke-width="4"
+          stroke-linecap="round"
+        />
+      </symbol>
+      <symbol id="icon-snow" viewBox="0 0 64 64">
+        <path
+          d="M18 38a11 11 0 0 1 1-22 15 15 0 0 1 28 4 9 9 0 0 1-1 18z"
+          fill="#c5d3ea"
+        />
+        <path
+          d="M20 49h.1M32 55h.1M44 49h.1"
+          stroke="#4aa8e0"
+          stroke-width="7"
+          stroke-linecap="round"
+        />
+      </symbol>
+      <symbol id="icon-storm" viewBox="0 0 64 64">
+        <path
+          d="M18 38a11 11 0 0 1 1-22 15 15 0 0 1 28 4 9 9 0 0 1-1 18z"
+          fill="#a9bbd8"
+        />
+        <path d="M34 36l-10 14h8l-3 11 12-16h-8l4-9z" fill="#f5a623" />
+      </symbol>
+    </svg>
+
+    <main class="somnath-weather-app">
+      <h1 class="somnath-weather-title">Weather Dashboard</h1>
+
+      <div class="somnath-weather-search">
+        <form class="somnath-weather-form" id="weather-form" novalidate>
+          <input
+            class="somnath-weather-input"
+            id="city-input"
+            type="text"
+            placeholder="Enter a city name"
+            aria-label="City name"
+            autocomplete="off"
+            role="combobox"
+            aria-autocomplete="list"
+            aria-expanded="false"
+            aria-controls="suggestions"
+          />
+          <button
+            class="somnath-weather-button"
+            id="search-button"
+            type="submit"
+          >
+            Search
+          </button>
+        </form>
+        <ul
+          class="somnath-weather-suggestions"
+          id="suggestions"
+          role="listbox"
+          aria-label="Matching places"
+          hidden
+        ></ul>
+      </div>
+
+      <p class="somnath-weather-status" id="status" role="status"></p>
+
+      <section
+        class="somnath-weather-current"
+        id="current"
+        aria-label="Current weather"
+        hidden
+      ></section>
+
+      <section id="forecast-section" hidden>
+        <h2 class="somnath-weather-subtitle">5-day forecast</h2>
+        <ul class="somnath-weather-forecast" id="forecast"></ul>
+      </section>
+
+      <p class="somnath-weather-credit">
+        Weather data by <a href="https://open-meteo.com/">Open-Meteo.com</a>
+      </p>
+    </main>
+  </body>
+</html>
